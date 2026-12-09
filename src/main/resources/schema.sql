@@ -1,0 +1,50 @@
+-- 서버 시작 때마다 실행됨. 이미 있으면 건너뜀 (IF NOT EXISTS)
+CREATE TABLE IF NOT EXISTS TB_USER (
+    USER_ID     VARCHAR(50)    NOT NULL,
+    USER_PW     VARCHAR(100)   NOT NULL,
+    USER_TYPE   VARCHAR(10)    NOT NULL,
+    USER_NAME   NVARCHAR(20),
+    NICK_NAME   NVARCHAR(20),
+    ADDRESS     NVARCHAR(100),
+    NOTI_YN     CHAR(1),
+    HEIGHT      DECIMAL(4,1),
+    WEIGHT      DECIMAL(4,1),
+    BIRTHDAY    DATE,
+    INFO            NVARCHAR(50),
+    REGISTER_DATE   DATETIME       DEFAULT CURRENT_TIMESTAMP,   -- 처음 넣은 시각
+    UPDATE_DATE     DATETIME       DEFAULT CURRENT_TIMESTAMP,   -- 마지막 수정 시각
+    PRIMARY KEY (USER_ID)
+);
+
+-- 메뉴. LINK_URL, BG_COLOR는 3레벨(화면)만 값이 있음
+CREATE TABLE IF NOT EXISTS TB_MENU (
+    MENU_ID     VARCHAR(20)    NOT NULL,
+    PARENT_ID   VARCHAR(20),                -- 1레벨은 NULL
+    MENU_LEVEL  INT            NOT NULL,    -- 1 대메뉴 / 2 그룹 / 3 화면
+    MENU_NAME   NVARCHAR(50)   NOT NULL,
+    LINK_URL    VARCHAR(200),
+    SORT_ORDER  INT            NOT NULL,
+    BG_COLOR    VARCHAR(10),                -- NULL이면 흰색
+    AUTH_TYPE   VARCHAR(10),                -- NULL이면 모두, 'ADMIN'이면 관리자만
+    USE_YN          CHAR(1)        NOT NULL,    -- N이면 메뉴에서 숨김
+    REGISTER_DATE   DATETIME       DEFAULT CURRENT_TIMESTAMP,   -- 처음 넣은 시각
+    UPDATE_DATE     DATETIME       DEFAULT CURRENT_TIMESTAMP,   -- 마지막 수정 시각
+    PRIMARY KEY (MENU_ID)
+);
+
+
+-- 게임에 사용할 테이블
+CREATE TABLE IF NOT EXISTS TB_CARD_GAME_USER (
+    USER_ID     VARCHAR(50)    NOT NULL,
+    USER_SCORE  int,
+    USER_RACE   VARCHAR(20),
+    USER_WIN    int,
+    USER_LOSER  int,
+    YEAR_DATE   varchar(4)     NOT NULL,
+    PRIMARY KEY (USER_ID, YEAR_DATE)
+);
+
+-- INSERT INTO TB_CARD_GAME_USER (USER_ID, USER_SCORE, USER_RACE, USER_WIN, USER_LOSER)
+-- SELECT 'admin', 0, 'Curse', 0, 0
+-- FROM (VALUES (1)) T
+-- WHERE NOT EXISTS (SELECT 1 FROM TB_CARD_GAME_USER WHERE USER_ID = 'admin');

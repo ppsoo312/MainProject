@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>개인정보</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="page_body">
+  <div class="page_row">
+    <!-- 왼쪽: 개인정보 -->
+    <div class="page_wrap" style="width: 440px;">
+        <!-- 제목 영역 -->
+        <div class="page_title">
+            <span class="page_icon">개</span>
+            <h2>개인정보</h2>
+        </div>
+
+        <!-- 내용 영역: 둥근 카드 -->
+        <div class="info_card">
+            <div class="info_row">
+                <span class="info_label">아이디</span>
+                <span class="info_value" id="userId"></span>
+            </div>
+            <div class="info_row">
+                <label class="info_label" for="userName">이름</label>
+                <input class="info_input" style="width: 240px;" type="text" id="userName" name="userName" maxlength="20" placeholder="이름">
+            </div>
+            <div class="info_row">
+                <label class="info_label" for="nickName">별명</label>
+                <input class="info_input" style="width: 240px;" type="text" id="nickName" name="nickName" maxlength="20" placeholder="별명">
+            </div>
+            <div class="info_row info_row_top">
+                <label class="info_label" for="address">주소</label>
+                <textarea class="info_input" style="width: 240px;" rows="2" id="address" name="address" maxlength="100" placeholder="주소"></textarea>
+            </div>
+            <div class="info_row">
+                <label class="info_label" for="notiYn">알림여부</label>
+                <select class="info_input" style="width: 80px;" id="notiYn" name="notiYn">
+                    <option value="Y">Y</option>
+                    <option value="N">N</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- 오른쪽: 프로필 -->
+    <div class="page_wrap" style="width: 440px;">
+        <div class="page_title">
+            <span class="page_icon">프</span>
+            <h2>프로필</h2>
+        </div>
+
+        <div class="info_card">
+            <div class="info_row">
+                <span class="info_label">나이</span>
+                <span class="info_value" id="userAge"></span>
+            </div>
+            <div class="info_row">
+                <label class="info_label" for="height">키</label>
+                <input class="info_input" style="width: 240px;" type="number" id="height" name="height" min="0" max="300" step="0.1" placeholder="키">
+                <span class="info_unit">cm</span>
+            </div>
+            <div class="info_row">
+                <label class="info_label" for="weight">몸무게</label>
+                <input class="info_input" style="width: 240px;" type="number" id="weight" name="weight" min="0" max="500" step="0.1" placeholder="몸무게">
+                <span class="info_unit">kg</span>
+            </div>
+            <div class="info_row">
+                <label class="info_label" for="birthday">생일</label>
+                <input class="info_input" style="width: 240px;" type="date" id="birthday" name="birthday">
+            </div>
+            <div class="info_row info_row_top">
+                <label class="info_label" for="info">한줄 소개</label>
+                <textarea class="info_input" style="width: 240px;" rows="2" id="info" name="info" maxlength="50" placeholder="한줄 소개 (50자 이내)"></textarea>
+            </div>
+        </div>
+    </div>
+  </div>
+
+  <!-- 저장 버튼: 개인정보 + 프로필 전체를 한 번에 저장 -->
+  <div class="page_btn_row">
+      <button type="button" class="info_btn" style="width: 120px;" id="btnUserSave">저장</button>
+  </div>
+
+    <script src="/js/lib/jquery-4.1.0.min.js"></script>
+    <script src="/js/common/common.js"></script>
+    <script src="/js/my/userInfo.js"></script>
+</body>
+</html>

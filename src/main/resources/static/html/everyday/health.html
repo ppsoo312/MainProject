@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>건강</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="light_body">
+
+    <!-- 윗줄: 사람 아이콘 | 다이어트 진행률 | 현재 | 목표 -->
+    <div class="dash_wrap">
+
+        <!-- 사람 아이콘 -->
+        <div class="dash_card dash_center" style="width: 140px;">
+            <svg viewBox="0 0 100 200" width="70" height="140" fill="#5b7cfa" stroke="#5b7cfa" aria-label="사람 아이콘">
+                <circle cx="50" cy="24" r="17" stroke="none"/>
+                <rect x="30" y="46" width="40" height="70" rx="6" stroke="none"/>
+                <line x1="32" y1="56" x2="14" y2="104" stroke-width="12" stroke-linecap="round"/>
+                <line x1="68" y1="56" x2="86" y2="104" stroke-width="12" stroke-linecap="round"/>
+                <rect x="32" y="108" width="16" height="82" rx="7" stroke="none"/>
+                <rect x="52" y="108" width="16" height="82" rx="7" stroke="none"/>
+            </svg>
+        </div>
+
+        <!-- 다이어트 진행률 (동그라미 그래프) -->
+        <div class="dash_card dash_center" style="width: 200px;">
+            <h3 class="dash_title dash_title_top">다이어트 진행률</h3>
+            <div class="donut" id="donut">
+                <span class="donut_text" id="donutText">0%</span>
+            </div>
+            <p class="dash_desc" id="remainText" style="margin-top: 14px; text-align: center;"></p>
+        </div>
+
+        <!-- 현재 -->
+        <div class="dash_card" style="width: 240px;">
+            <h3 class="dash_title dash_title_top">현재</h3>
+            <div class="dash_stat">
+                <span class="dash_stat_label">키</span>
+                <span class="dash_stat_value"><span id="curHeight"></span> cm</span>
+            </div>
+            <div class="dash_stat">
+                <span class="dash_stat_label">몸무게</span>
+                <span class="dash_stat_value"><span id="curWeight"></span> kg</span>
+            </div>
+            <div class="dash_stat">
+                <span class="dash_stat_label">BMI</span>
+                <span class="dash_stat_value" id="curBmi"></span>
+            </div>
+            <div class="dash_stat">
+                <span class="dash_stat_label">상태</span>
+                <span class="bmi_badge" id="curBmiStatus"></span>
+            </div>
+        </div>
+
+        <!-- 목표 -->
+        <div class="dash_card" style="width: 260px;">
+            <h3 class="dash_title dash_title_top">목표</h3>
+            <div class="dash_stat">
+                <span class="dash_stat_label">키</span>
+                <span class="dash_stat_value"><span id="goalHeight"></span> cm</span>
+            </div>
+            <div class="dash_stat">
+                <label class="dash_stat_label" for="goalWeight">목표 몸무게</label>
+                <span class="dash_stat_value">
+                    <input class="dash_input" style="width: 80px;" type="number" id="goalWeight" name="goalWeight" min="20" max="300" step="0.1"> kg
+                </span>
+            </div>
+            <div class="dash_stat">
+                <span class="dash_stat_label">목표 BMI</span>
+                <span class="dash_stat_value" id="goalBmi"></span>
+            </div>
+            <button type="button" class="dash_btn" id="btnGoalSave" style="margin-top: 14px;">저장</button>
+        </div>
+
+        <!-- 최근 한 달 몸무게 그래프 -->
+        <div class="dash_card" style="width: 420px;">
+            <h3 class="dash_title dash_title_top">최근 한 달 몸무게</h3>
+            <div id="weightChart"></div>
+        </div>
+
+    </div>
+
+    <!-- 아랫줄: 체중 기록 -->
+    <div class="dash_wrap" style="padding-top: 0;">
+        <div class="dash_card" style="width: 220px;">
+            <span class="dash_icon">⚖️</span>
+            <h3 class="dash_title">체중 기록</h3>
+            <p class="dash_desc">매주 체중을 기록하고<br>변화를 확인해요</p>
+            <button type="button" class="dash_btn" id="btnWeight">기록하기</button>
+        </div>
+    </div>
+
+    <script src="/js/lib/jquery-4.1.0.min.js"></script>
+    <script src="/js/common/common.js"></script>
+    <script src="/js/everyday/health.js"></script>
+</body>
+</html>

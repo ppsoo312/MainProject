@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.main.mainproject.mapper.UserMapper">
+
+    <select id="selectUser" parameterType="map" resultType="com.main.mainproject.dto.User">
+        /* UserMapper.selectUser : 아이디로 사용자 조회 */
+        SELECT USER_ID, USER_PW, USER_TYPE, USER_NAME, NICK_NAME, ADDRESS, NOTI_YN,
+               HEIGHT, WEIGHT, BIRTHDAY, INFO
+        FROM TB_USER
+        WHERE USER_ID = #{userId}
+    </select>
+
+    <update id="updateUserInfo" parameterType="map">
+        /* UserMapper.updateUserInfo : 개인정보/프로필 수정 */
+        UPDATE TB_USER
+           SET USER_NAME  = #{userName},
+               NICK_NAME  = #{nickName},
+               ADDRESS    = #{address},
+               NOTI_YN    = #{notiYn},
+               HEIGHT     = #{height},
+               WEIGHT     = #{weight},
+               BIRTHDAY   = #{birthday},
+               INFO       = #{info},
+               UPDATE_DATE = CURRENT_TIMESTAMP
+         WHERE USER_ID = #{userId}
+    </update>
+
+</mapper>

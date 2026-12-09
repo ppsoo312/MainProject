@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.main.mainproject.mapper.GameMapper">
+
+    <!--
+        결과를 map으로 받으면 컬럼 이름이 그대로 key가 됨 (H2는 대문자 USER_SCORE).
+        화면에서 camelCase(userScore)로 쓰도록 별칭을 큰따옴표로 감쌈 (따옴표가 없으면 H2가 대문자로 바꿈)
+    -->
+    <select id="selectGameYearList" parameterType="map" resultType="map">
+        /* GameMapper.selectGameYearList : 게임 연도 목록 조회 (최신순) */
+        SELECT YEAR_DATE AS "yearDate"
+        FROM TB_CARD_GAME_USER
+        WHERE USER_ID = #{userId}
+        ORDER BY YEAR_DATE DESC
+    </select>
+
+    <select id="selectGameUserInfo" parameterType="map" resultType="map">
+        /* GameMapper.selectGameUserInfo : 게임 유저 정보 조회 */
+        SELECT G.USER_ID     AS "userId",
+               U.NICK_NAME   AS "nickName",
+               G.USER_SCORE  AS "userScore",
+               G.USER_RACE   AS "userRace",
+               G.USER_WIN    AS "userWin",
+               G.USER_LOSER  AS "userLoser",
+               G.YEAR_DATE   AS "yearDate"
+        FROM TB_CARD_GAME_USER G
+        LEFT JOIN TB_USER U ON U.USER_ID = G.USER_ID
+        WHERE G.USER_ID = #{userId}
+          AND G.YEAR_DATE = #{yearDate}
+    </select>
+
+</mapper>

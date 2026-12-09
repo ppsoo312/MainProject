@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="manifest" href="/manifest.json">
+    <title>Title</title>
+</head>
+<body>
+    <h1>모바일 화면입니다</h1>
+
+    <input type="text" id="content" placeholder="기록할 내용">
+    <button type="button" id="btnSave">저장</button>
+    <button type="button" id="btnSync">동기화</button>
+
+    <p id="status"></p>
+    <ul id="recordList"></ul>
+
+    <script src="/js/lib/jquery-4.1.0.min.js"></script>
+    <script src="/js/common/common.js"></script>
+    <script src="/js/common/indexedDb.js"></script>
+    <script src="/js/mobile/main.js"></script>
+</body>
+</html>

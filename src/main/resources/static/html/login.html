@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>로그인 - MainProject</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="login_body">
+    <div id="login_page">
+        <h1 id="login_title">로그인</h1>
+
+        <div id="login_card">
+            <form id="loginForm" onsubmit="return false;">
+                <input type="text" id="userId" class="field" placeholder="아이디" autocomplete="username">
+                <input type="password" id="userPw" class="field" placeholder="비밀번호" autocomplete="current-password">
+                <p id="loginMessage"></p>
+                <button type="submit" id="btnLogin" disabled>로그인</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="/js/lib/jquery-4.1.0.min.js"></script>
+    <script src="/js/common/common.js"></script>
+    <script src="/js/login.js"></script>
+</body>
+</html>

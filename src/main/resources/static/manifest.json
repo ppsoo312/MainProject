@@ -1,0 +1,6 @@
+{
+  "name": "MainProject",
+  "short_name": "MainProject",
+  "start_url": "/html/mobile/main.html",
+  "display": "standalone"
+}

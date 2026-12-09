@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>MainProject</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body class="main_body">
+    <!-- 상단 -->
+    <div id="top_pane">
+        <button type="button" id="menuBtn" title="메뉴 열기/닫기">☰</button>
+        <h1>MainProject</h1>
+        <div id="top_user">
+            <span id="userInfo"></span>
+            <button type="button" id="btnLogout">로그아웃</button>
+        </div>
+    </div>
+
+    <div id="main_wrap">
+        <!-- 왼쪽 메뉴 -->
+        <div id="left_pane">
+            <div id="l_menu_user"></div>       <!-- 로그인 사용자 이름 -->
+            <div id="l_menu"></div>            <!-- 1레벨: 대메뉴 (2개 이상일 때만 표시) -->
+            <div id="l_menu_selected"></div>   <!-- 선택한 대메뉴 이름 -->
+            <div id="l_menu_list"></div>       <!-- 2, 3레벨: 메뉴 트리 -->
+        </div>
+
+        <!-- 가운데: 탭 + 화면 -->
+        <div id="center_pane">
+            <div id="tab_list"></div>          <!-- 탭 버튼 -->
+            <div id="tab_content"></div>       <!-- 탭마다 iframe 하나 -->
+        </div>
+    </div>
+
+    <script src="/js/lib/jquery-4.1.0.min.js"></script>
+    <script src="/js/common/common.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
