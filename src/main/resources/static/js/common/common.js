@@ -97,6 +97,8 @@ function setFieldValue($el, value) {
         }
     } else if (tag === "INPUT" || tag === "TEXTAREA") {
         $el.val(v);
+    } else {
+        $el.text(v);   // span, div, h2 등 글자만 보여 주는 요소
     }
 }
 

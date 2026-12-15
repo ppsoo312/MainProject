@@ -5,222 +5,27 @@ html, body {
     font-size: 13px;
 }
 
-/* 메인 화면 전체 바탕: 완전 검정 */
-.main_body {
-    background: #000;
-    display: flow-root;   /* 상단바의 위쪽 여백(10px)이 body 밖으로 빠져나가 화면이 10px 길어지는 것을 막음 */
+/* 스크롤바: IntelliJ처럼 화살표 없이 얇고 둥근 반투명 막대 (메인 화면과 탭 안 화면 모두 적용)
+ * 주의: scrollbar-color 속성을 쓰면 크롬에서 아래 설정이 무시되므로 쓰지 않는다. */
+::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
 }
-
-/* 상단: 왼쪽 메뉴와 같은 짙은 회색 카드 */
-#top_pane {
-    height: 44px;
-    margin: 10px;                                  /* 위, 아래, 좌우 모두 검정 여백 */
-    border-radius: 16px;
-    background: #1c1c1f;
-    border: 1px solid rgba(255, 255, 255, 0.06);
-    color: #fff;
-    display: flex;
-    align-items: center;
-    padding: 0 12px;
-    box-sizing: border-box;
-}
-/* 상단바 안의 요소들: 높이를 같게 맞추고 글자를 위아래 가운데에 둠 */
-#menuBtn,
-#top_pane h1,
-#userInfo,
-#btnLogout {
-    height: 28px;
-    line-height: 28px;   /* 높이와 같게 하면 글자가 위아래 가운데에 옴 */
-    box-sizing: border-box;
-}
-#menuBtn {
-    background: none;
-    border: 0;
-    padding: 0;
-    color: #fff;
-    font-size: 18px;
-    cursor: pointer;
-    margin-right: 12px;
-}
-#top_pane h1 {
-    font-size: 16px;
-    margin: 0;
-}
-#userInfo {
-    display: inline-block;
-    font-size: 12px;     /* 기본 13px에서 1px 작게 */
-}
-
-/* 본문 영역 */
-#main_wrap {
-    display: flex;
-    height: calc(100% - 64px);   /* 상단 44px + 상단 위아래 여백 20px */
-    /* 왼쪽 유리 패널 바깥 배경: 완전 검정 */
-    background: #000;
-}
-
-/* 왼쪽 메뉴: 검정 바탕 위에 떠 있는 짙은 회색 카드 (다크 모드 카드 느낌) */
-#left_pane {
-    width: 240px;
-    margin: 0 10px 10px;                           /* 위 간격은 상단바 아래 여백(10px)이 대신함 */
-    border-radius: 16px;
-    overflow: hidden;                              /* 안쪽 내용도 둥근 모서리 밖으로 안 나가게 */
-    background: #1c1c1f;                           /* 검정보다 살짝 밝은 짙은 회색 */
-    border: 1px solid rgba(255, 255, 255, 0.06);   /* 거의 안 보이는 옅은 테두리 */
-    color: #e6e9ee;
-    font-size: 12px;                               /* 기본 13px에서 1px 작게 (안의 메뉴 글자 전체에 적용) */
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-}
-#left_pane.closed {
-    display: none;
-}
-#l_menu ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: flex;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-#l_menu li {
-    flex: 1;
-    text-align: center;
-    padding: 10px 0;
-    cursor: pointer;
-}
-#l_menu li.active {
-    background: #2c2c30;
-    color: #fff;
-    font-weight: bold;
-}
-#l_menu_selected {
-    padding: 10px 14px;
-    color: #fff;
-    font-weight: bold;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-#l_menu_list {
-    flex: 1;
-    overflow-y: auto;
-    padding: 6px 8px;   /* 좌우 여백: 마우스 올렸을 때 둥근 배경이 패널 끝에 붙지 않게 */
-}
-#l_menu_list ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-}
-#l_menu_list .menu-group {
-    padding: 8px 10px;
-    cursor: pointer;
-    color: #8b95a1;      /* 설명 글자처럼 회색 */
-}
-#l_menu_list .menu-group::before {
-    content: "▾ ";
-}
-#l_menu_list .menu-group.collapsed::before {
-    content: "▸ ";
-}
-#l_menu_list .menu-group.collapsed + ul {
-    display: none;
-}
-#l_menu_list .menu-link {
-    padding: 8px 10px 8px 26px;
-    margin: 2px 0;
-    border-radius: 10px;
-    cursor: pointer;
-    color: #f2f4f6;      /* 제목 글자처럼 밝은 흰색 */
-    transition: background 0.15s;
-}
-/* 마우스를 올리면 한 단계 밝은 회색의 둥근 배경 (토스 버튼 느낌) */
-#l_menu_list .menu-link:hover {
-    background: #2c2c30;
-    color: #fff;
-}
-
-/* 가운데: 탭 */
-#center_pane {
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-}
-
-/* 탭 줄: 검정 바탕 위의 둥근 알약 탭 */
-#tab_list {
-    display: flex;
-    gap: 6px;
-    padding-bottom: 8px;
-    overflow-x: auto;
-    flex-shrink: 0;
-}
-#tab_list .tab {
-    padding: 6px 14px;
-    border-radius: 999px;      /* 완전히 둥근 알약 모양 */
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
     background: transparent;
-    color: #8b95a1;            /* 선택 안 된 탭은 회색 글자 */
-    font-size: 12px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: background 0.15s, color 0.15s;
 }
-#tab_list .tab:hover {
-    background: #1c1c1f;
-    color: #f2f4f6;
+::-webkit-scrollbar-thumb {
+    border: 2px solid transparent;      /* 막대 둘레를 투명하게 비워서 가늘어 보이게 */
+    border-radius: 6px;
+    background-clip: padding-box;
+    background-color: rgba(128, 128, 128, 0.35);
 }
-/* 선택된 탭: 한 단계 밝은 회색 알약 + 흰 글자 */
-#tab_list .tab.active {
-    background: #2c2c30;
-    color: #fff;
-    font-weight: bold;
-}
-#tab_list .tab .close {
-    margin-left: 8px;
-    color: #8b95a1;
-}
-#tab_list .tab .close:hover {
-    color: #f04452;
+::-webkit-scrollbar-thumb:hover {
+    background-color: rgba(128, 128, 128, 0.6);
 }
 
-/* 화면 영역: 기존처럼 흰색, 가장자리까지 꽉 채움 */
-#tab_content {
-    flex: 1;
-    position: relative;
-    background: #fff;
-}
-#tab_content iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    border: 0;
-    display: none;
-}
-#tab_content iframe.active {
-    display: block;
-}
-
-/* 상단 사용자 정보, 로그아웃 */
-#top_user {
-    margin-left: auto;
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-#btnLogout {
-    background: #2c2c30;         /* 카드보다 한 단계 밝은 회색 버튼 */
-    border: 0;
-    border-radius: 8px;
-    color: #fff;
-    padding: 0 12px;     /* 위아래 여백은 빼고 높이(28px)로 맞춤 */
-    font-size: 12px;
-    cursor: pointer;
-    transition: background 0.15s;
-}
-#btnLogout:hover {
-    background: #3a3a40;
-}
+/* PC 메인 화면(상단, 메뉴, 탭, 아래 패널)의 스타일은 main.css에 있습니다. */
 
 /* 로그인 화면 */
 .login_body {
@@ -299,16 +104,6 @@ html, body {
     cursor: default;
 }
 
-/* 왼쪽 메뉴 맨 위: 로그인 사용자 이름 */
-#l_menu_user {
-    padding: 12px 14px;
-    background: transparent;   /* 카드(#left_pane)와 같은 색 */
-    color: #fff;
-    font-weight: bold;
-    text-align: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
-}
-
 /* =========================
  * 탭 안에서 열리는 화면 공통 (제목 영역 + 카드 영역)
  * ========================= */
@@ -319,7 +114,7 @@ html, body {
 }
 /* 짙은 회색 바탕이 필요한 화면(홈 등)에서 page_body와 함께 사용 */
 .home_body {
-    background: #1c1c1f;
+    background: #1e1f22;   /* 메인 화면의 편집기 바탕색과 같게 */
 }
 .page_wrap {
     /* 폭은 화면마다 다르므로 각 화면 HTML에서 지정합니다. (지정 안 하면 꽉 참) */
@@ -728,8 +523,37 @@ select.info_input option {
 .game_slot {
     width: 40px;
     height: 40px;
+    flex-shrink: 0;                    /* 자리가 모자라도 칸이 40px 밑으로 줄어들지 않게 */
     border-radius: 8px;
     background: #2d2d3a;
+}
+/* 글자가 들어가는 슬롯: 글자를 칸 가운데에 */
+.game_slot_win,
+.game_slot_lose {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #fff;
+}
+.game_slot_win {
+    background: #3182f6;               /* 파란색: 승 */
+}
+.game_slot_lose {
+    background: #f04452;               /* 빨간색: 패 */
+}
+/* 슬롯 옆에 놓는 값(승수 등). 칸 안이 아니라 칸과 칸 사이에 놓고 세로 가운데 맞춤 */
+.game_slot_value {
+    align-self: center;
+    font-size: 12px;
+    color: #f2f2f7;
+}
+/* 승률은 맨 오른쪽에 조금 작고 연하게 */
+.game_slot_rate {
+    margin-left: 2px;
+    font-size: 11px;
+    color: #8a8a9c;
 }
 
 /* ④ 본문 두 열 */

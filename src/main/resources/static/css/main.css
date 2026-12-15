@@ -1,0 +1,494 @@
+/* =========================
+ * PC 메인 화면 (IntelliJ 새 UI 다크 테마 느낌)
+ * 1 로고, 2 프로젝트명, 3 대메뉴 막대, 4 메뉴, 5 소개, 6 탭 화면,
+ * 7 사용자 정보, 8 사람 아이콘, 9 아래 패널, 10 오른쪽 막대
+ *
+ * 색: 창 바탕 #1e1f22 / 패널 #2b2d30 / 경계선 #393b40 / 글자 #dfe1e5 / 보조 글자 #868a91
+ *     선택 #2e436e / 강조 #3574f0
+ * ========================= */
+
+.ide_body {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    overflow: hidden;
+    background: #1e1f22;
+    color: #dfe1e5;
+    /* IntelliJ 기본 UI 글꼴: Inter 13px (없으면 윈도우 기본 글꼴, 한글은 맑은 고딕) */
+    font-family: Inter, "Segoe UI", "Malgun Gothic", sans-serif;
+    font-size: 13px;
+    -webkit-font-smoothing: antialiased;
+}
+/* 버튼 등 form 요소는 기본 글꼴을 따로 쓰므로 같은 글꼴로 맞춤 */
+.ide_body button,
+.ide_body input {
+    font-family: inherit;
+}
+/* 위아래로 끄는 동안에는 iframe이 마우스를 가로채지 않게 함 */
+.ide_body.resizing {
+    cursor: row-resize;
+    user-select: none;
+}
+.ide_body.resizing iframe {
+    pointer-events: none;
+}
+
+/* ---------- 상단 (1, 2, 7, 8) ---------- */
+#ide_top {
+    height: 40px;
+    flex-shrink: 0;
+    padding: 0 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    background: #2b2d30;
+    border-bottom: 1px solid #1e1f22;
+}
+#ide_top_left,
+#ide_top_right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+#ide_logo {
+    width: 22px;
+    height: 22px;
+    line-height: 22px;
+    text-align: center;
+    border-radius: 6px;
+    background: linear-gradient(135deg, #3574f0, #7b5cf0);
+    color: #fff;
+    font-weight: bold;
+    font-size: 12px;
+}
+#ide_project {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    color: #dfe1e5;
+}
+#ide_project:hover {
+    background: #393b40;
+}
+#ide_project svg {
+    color: #868a91;
+}
+#userInfo {
+    font-size: 13px;
+    color: #dfe1e5;
+}
+
+/* 8 사람 아이콘 + 아래로 펼쳐지는 회원정보 */
+#userBox {
+    position: relative;
+}
+#btnUser {
+    width: 28px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: #b4b8bf;
+    cursor: pointer;
+}
+#btnUser:hover,
+#btnUser.on {
+    background: #393b40;
+    color: #fff;
+}
+#userPopup {
+    display: none;
+    position: absolute;
+    top: 34px;
+    right: 0;
+    width: 210px;
+    padding: 12px;
+    box-sizing: border-box;
+    border-radius: 8px;
+    background: #2b2d30;
+    border: 1px solid #43454a;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    z-index: 100;
+}
+#userPopup.open {
+    display: block;
+}
+#userPopup .popup_name {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+}
+#userPopup .popup_row {
+    display: flex;
+    justify-content: space-between;
+    padding: 4px 0;
+    color: #dfe1e5;
+}
+#userPopup .popup_row span:first-child {
+    color: #868a91;
+}
+#btnLogout {
+    width: 100%;
+    height: 28px;
+    margin-top: 10px;
+    border: 1px solid #43454a;
+    border-radius: 6px;
+    background: transparent;
+    color: #dfe1e5;
+    font-size: 13px;
+    cursor: pointer;
+}
+#btnLogout:hover {
+    background: #393b40;
+}
+
+/* ---------- 본문 ---------- */
+#ide_main {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+
+/* 3 왼쪽 막대, 10 오른쪽 막대 */
+#ide_leftbar,
+#ide_rightbar {
+    width: 40px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding-top: 8px;
+    box-sizing: border-box;
+    background: #2b2d30;
+}
+#ide_leftbar {
+    border-right: 1px solid #1e1f22;
+}
+#ide_rightbar {
+    border-left: 1px solid #1e1f22;
+}
+.bar_btn {
+    width: 32px;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    color: #b4b8bf;
+    cursor: pointer;
+}
+.bar_btn svg {
+    display: block;
+}
+#ide_leftbar .bar_btn:hover {
+    background: #393b40;
+}
+#ide_leftbar .bar_btn.active {
+    background: #43454a;
+    color: #fff;
+}
+/* 오른쪽 막대는 항목이 정해지기 전이라 클릭되지 않는 빈 자리 */
+#ide_rightbar .bar_btn {
+    cursor: default;
+    opacity: 0.55;
+}
+
+/* 가운데 전체: 위(메뉴+화면), 경계선, 아래 패널 */
+#ide_middle {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+}
+#ide_upper {
+    flex: 1;
+    min-height: 0;
+    display: flex;
+}
+
+/* 4, 5 메뉴 + 소개 */
+#ide_side {
+    width: 240px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: #2b2d30;
+    border-right: 1px solid #1e1f22;
+}
+#ide_side.closed {
+    display: none;
+}
+#side_head {
+    height: 40px;
+    flex-shrink: 0;
+    padding: 0 8px 0 14px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-sizing: border-box;
+    color: #dfe1e5;
+    font-size: 13px;
+}
+#side_hide {
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    color: #868a91;
+    cursor: pointer;
+}
+#side_hide:hover {
+    background: #393b40;
+    color: #fff;
+}
+
+/* 도구 모음 줄 */
+#side_tools {
+    height: 32px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    padding: 0 8px;
+    box-sizing: border-box;
+}
+.tool_ico {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 5px;
+    color: #868a91;
+    cursor: default;
+}
+
+/* 메뉴 트리: 줄 전체가 선택/hover 색으로 칠해지는 IntelliJ 프로젝트 트리 모양 */
+#l_menu_list {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 2px 6px;
+}
+#l_menu_list ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+#l_menu_list .menu-row {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    height: 24px;
+    padding-left: calc(6px + var(--d, 0) * 18px);
+    border-radius: 5px;
+    color: #dfe1e5;
+    font-size: 11px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#l_menu_list .menu-row:hover {
+    background: #393b40;
+}
+#l_menu_list .menu-link.sel {
+    background: #2e436e;
+}
+.menu-row .arrow,
+.menu-row .arrow_space {
+    width: 12px;
+    height: 12px;
+    flex-shrink: 0;
+}
+.menu-row .arrow {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23868a91' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.menu-group.collapsed .arrow {
+    transform: rotate(-90deg);
+}
+.menu-row .ico {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+}
+.menu-row .ico_folder {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M1.5 3h4l1.2 1.5h5.8v7h-11z' fill='none' stroke='%2395a0ad' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+.menu-row .ico_file {
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 1.5h5l2.5 2.5v8.5h-7.5z M8.5 1.5v2.5h2.5' fill='none' stroke='%233574f0' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+#l_menu_list .menu-group.collapsed + ul {
+    display: none;
+}
+
+/* 5 소개 */
+#side_desc {
+    height: 110px;          /* 위쪽 경계선(#desc_resizer)을 끌면 바뀜 */
+    flex-shrink: 0;
+    overflow-y: auto;
+    padding: 8px 12px 12px;
+    box-sizing: border-box;
+    border-top: 1px solid #1e1f22;
+}
+#side_desc .desc_head {
+    margin-bottom: 6px;
+    color: #868a91;
+    font-size: 12px;
+}
+#side_desc_title {
+    margin-bottom: 4px;
+    font-size: 13px;
+    color: #dfe1e5;
+}
+#side_desc_text {
+    font-size: 13px;
+    line-height: 1.5;
+    color: #868a91;
+}
+
+/* 6 탭 + 화면 */
+#ide_editor {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    background: #1e1f22;
+}
+/* 탭 줄: 높이 40, 탭은 [파일 아이콘 이름 ×], 선택된 탭은 아래 3px 파란 밑줄 */
+/* IntelliJ 새 UI: 탭 줄은 편집기와 같은 바탕색, 아래에 옅은 경계선 */
+#tab_list {
+    display: flex;
+    height: 40px;
+    flex-shrink: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    background: #1e1f22;
+    border-bottom: 1px solid #393b40;
+}
+#tab_list::-webkit-scrollbar {
+    display: none;
+}
+#tab_list .tab {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0 12px;
+    border-bottom: 3px solid transparent;
+    box-sizing: border-box;
+    color: #dfe1e5;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+#tab_list .tab:hover {
+    background: #393b40;
+}
+#tab_list .tab.active {
+    border-bottom-color: #3574f0;
+}
+#tab_list .tab .ico {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14'%3E%3Cpath d='M3.5 1.5h5l2.5 2.5v8.5h-7.5z M8.5 1.5v2.5h2.5' fill='none' stroke='%233574f0' stroke-width='1.2' stroke-linejoin='round'/%3E%3C/svg%3E") center / 14px no-repeat;
+}
+#tab_list .tab .close {
+    width: 16px;
+    height: 16px;
+    line-height: 15px;
+    text-align: center;
+    border-radius: 4px;
+    color: #868a91;
+    font-size: 14px;
+}
+#tab_list .tab .close:hover {
+    background: #4e5157;
+    color: #fff;
+}
+#tab_content {
+    flex: 1;
+    position: relative;
+    background: #1e1f22;
+}
+#tab_content iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: none;
+}
+#tab_content iframe.active {
+    display: block;
+}
+
+/* 끌어서 크기를 바꾸는 경계선 (IntelliJ처럼 색은 바뀌지 않고 마우스 모양만 바뀜)
+ * 보이는 선은 옆 패널의 1px 테두리이고, 잡는 영역은 그 위에 겹친 5px 투명 막대
+ * - resizer_h : 위아래로 끌기 (아래 패널 9, 소개 5)
+ * - resizer_v : 좌우로 끌기 (메뉴 4 와 탭 6 사이) */
+.resizer_h,
+.resizer_v {
+    position: relative;
+    z-index: 5;
+    flex-shrink: 0;
+}
+.resizer_h {
+    height: 5px;
+    margin: -2px 0 -3px;
+    cursor: row-resize;
+}
+.resizer_v {
+    width: 5px;
+    margin: 0 -3px 0 -2px;
+    cursor: col-resize;
+}
+.ide_body.resizing_x {
+    cursor: col-resize;
+}
+/* 메뉴 패널이 닫혀 있으면 좌우 경계선도 숨김 */
+#ide_side.closed + #side_resizer {
+    display: none;
+}
+#ide_bottom {
+    height: 200px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-sizing: border-box;
+    background: #2b2d30;
+    border-top: 1px solid #1e1f22;
+}
+.bottom_head {
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: stretch;
+    padding-left: 6px;
+}
+/* 툴 윈도우 제목 (IntelliJ의 "서비스", "커밋"처럼 밑줄 없는 글자) */
+.bottom_tab {
+    display: flex;
+    align-items: center;
+    padding: 0 8px;
+    box-sizing: border-box;
+    color: #dfe1e5;
+    font-size: 13px;
+}
+.bottom_body {
+    flex: 1;
+    background: #2b2d30;
+}
+

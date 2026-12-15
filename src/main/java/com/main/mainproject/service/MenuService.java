@@ -24,24 +24,29 @@ public class MenuService {
      * sortOrder  : 같은 레벨 안에서의 순서
      * bgColor    : 화면이 열리기 전에 미리 칠해 둘 바탕색 (3레벨만 의미 있음, null이면 흰색)
      *              그 화면의 실제 바탕색과 같게 적으면 탭을 열 때 흰색이 번쩍이지 않습니다.
+     * menuDesc   : 메뉴 소개 글 (왼쪽 아래 소개 영역에 표시)
      */
     private static final List<Map<String, Object>> MENU_LIST = List.of(
         // 1레벨: 대메뉴
-        menu("MAIN", null, 1, "기본메뉴", null, 1, null),
+        menu("MAIN", null, 1, "기본메뉴", null, 1, null, "일상에서 자주 쓰는 기본 기능을 모아 둔 메뉴입니다."),
 
         // 2레벨: 메뉴 그룹
-        menu("MAIN-02", "MAIN", 2, "생활&건강", null, 1, null),
-        menu("MAIN-03", "MAIN", 2, "취미&여가", null, 2, null),
-        menu("MAIN-10", "MAIN", 2, "마이메뉴", null, 10, null),
+        menu("MAIN-02", "MAIN", 2, "생활&건강", null, 1, null, "생활 습관과 건강 기록을 관리합니다."),
+        menu("MAIN-03", "MAIN", 2, "취미&여가", null, 2, null, "취미와 여가 시간에 즐기는 기능입니다."),
+        menu("MAIN-10", "MAIN", 2, "마이메뉴", null, 10, null, "내 정보와 설정을 관리합니다."),
 
         // 3레벨: 화면
-        menu("MAIN-02-01", "MAIN-02", 3, "건강", "/html/everyday/health.html", 1, "#f2f4f6"),
-        menu("MAIN-03-01", "MAIN-03", 3, "게임", "/html/freeTime/game.html", 1, "#16161d"),
-        menu("MAIN-10-01", "MAIN-10", 3, "개인정보", "/html/my/userInfo.html", 1, "#000")
+        menu("MAIN-02-01", "MAIN-02", 3, "건강", "/html/everyday/health.html", 1, "#f2f4f6",
+                "키, 몸무게, BMI와 다이어트 진행률을 확인하고 체중을 기록합니다."),
+        menu("MAIN-03-01", "MAIN-03", 3, "게임", "/html/freeTime/game.html", 1, "#16161d",
+                "게임 기록과 전적을 확인합니다."),
+        menu("MAIN-10-01", "MAIN-10", 3, "개인정보", "/html/my/userInfo.html", 1, "#000",
+                "이름, 별명, 주소 등 내 개인정보와 프로필을 입력합니다.")
     );
 
     private static Map<String, Object> menu(String menuId, String parentId, int menuLevel,
-                                            String menuName, String linkUrl, int sortOrder, String bgColor) {
+                                            String menuName, String linkUrl, int sortOrder, String bgColor,
+                                            String menuDesc) {
         Map<String, Object> m = new HashMap<>();
         m.put("menuId", menuId);
         m.put("parentId", parentId);
@@ -50,6 +55,7 @@ public class MenuService {
         m.put("linkUrl", linkUrl);
         m.put("sortOrder", sortOrder);
         m.put("bgColor", bgColor);
+        m.put("menuDesc", menuDesc);
         return m;
     }
 
@@ -114,6 +120,7 @@ public class MenuService {
         item.put("menuLevel", m.get("menuLevel"));
         item.put("linkUrl", m.get("linkUrl"));
         item.put("bgColor", m.get("bgColor"));
+        item.put("menuDesc", m.get("menuDesc"));
         return item;
     }
 }

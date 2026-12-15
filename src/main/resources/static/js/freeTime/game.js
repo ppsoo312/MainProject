@@ -19,9 +19,10 @@ function selectYearList() {
             $("<option>").val(row.yearDate).text(row.yearDate).appendTo($select);
         });
 
+        // 아직 게임 기록이 없으면 올해를 넣어 둠 (기본 정보는 TB_CARD_GAME_USER에서 보여 줌, 승/패는 0)
         if (list.length === 0) {
-            clearUserInfo();   // 게임 기록이 없는 사용자
-            return;
+            var thisYear = String(new Date().getFullYear());
+            $("<option>").val(thisYear).text(thisYear).appendTo($select);
         }
         selectUserInfo();      // 목록을 받은 뒤에 조회해야 선택된 연도가 있음
     });
@@ -39,8 +40,10 @@ function selectUserInfo() {
             clearUserInfo();
             return;
         }
-        $("#nickName").text(data.nickName || "");
-        $("#tear").text(getTear(data.userScore || 0));   // 서버 컬럼 USER_SCORE → userScore
+        
+        setFormData(data);   // name이 같은 곳(닉네임, 승, 패 등)에 한 번에 채움
+        $("#tear").text(getTear(data.userScore || 0));   // 티어는 서버 값이 아니라 점수로 계산하는 값
+        $("#winRate").text(getWinRate(data.userWin, data.userLoser));   // 승률도 승/패로 계산하는 값
     });
 }
 
@@ -48,6 +51,19 @@ function selectUserInfo() {
 function clearUserInfo() {
     $("#nickName").text("");
     $("#tear").text("");
+    $("#userWin").text("");
+    $("#userLoser").text("");
+    $("#winRate").text("");
+}
+
+/** 승률(%) = 승 ÷ (승 + 패) × 100. 경기가 없으면 "-" */
+function getWinRate(win, lose) {
+    var w = Number(win) || 0;
+    var l = Number(lose) || 0;
+    if (w + l === 0) {
+        return "0%";
+    }
+    return Math.round(w / (w + l) * 100) + "%";
 }
 
 /** 점수로 등급(tear) 문자 구하기 */
