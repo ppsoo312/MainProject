@@ -114,6 +114,10 @@ D:\MainProject
   - 현재 BMI 아래에 **상태 배지**(저체중 <18.5 / 정상 <23 / 과체중 <25 / 비만 ≥25, `bmi_badge`). 목표 카드 오른쪽에 **최근 한 달 몸무게 꺾은선 그래프**(SVG, 목표 몸무게 점선 포함). 그래프 데이터는 `getWeightRecords()`가 **임시 예시 데이터**를 반환 → DB 연결 후 서버 조회로 교체. 체중 기록 카드의 `기록하기` 버튼은 아직 동작 없음(기록 입력이 만들어지면 그래프에 반영).
   - **임시 값**(`health.js` 위쪽): 키 175, 시작 90, 현재 80, 기본 목표 70. 목표 몸무게는 브라우저 `localStorage`(`health.goalWeight`)에 저장. DB 연결 후 서버 값/저장으로 교체할 것.
 - 게임 화면(`freeTime/game.html`): 어두운 바탕(`game_body`, `#16161d`) + 보라색 강조(`#5b3df5`). **화면 뼈대만 있고 기능/실제 내용은 없음(글자는 임시 이름)**. 구성: 맨 위 탭 묶음(탭1~탭5) + 선택 상자 3개는 모든 탭이 공유. **탭마다 아래 공간(`game_pane`, id `gamePane1~5`)이 따로 있고 누른 탭의 공간만 보임**(`game.js`, 각 탭 버튼의 `data-pane`). **탭1 아래**: 큰 그림 + 이름 → 요약 패널 4개 → 왼쪽/오른쪽 두 열(탭A~D, 목록 줄, 버튼) → 아래 동그라미 아이콘. **탭2~5 아래**: 빈 내용 영역(`game_empty`)만 있음. 탭A~D 같은 안쪽 탭은 아직 동작 없음. 클래스는 `game_*`. 각 영역의 기능은 사용자가 나중에 알려 주기로 함. 메뉴 `bgColor`는 `#16161d`.
+- **게임 화면 RPG 탭(2026-12-16 변경)**: 머리 = 캐릭터 닉네임(`characterName`) + 레벨(`characterLevel`), 드롭다운(`playerCharacterId`) = 로그인 유저의 캐릭터 목록. 패널1 = 종족(`TB_RPG_GAME_CHARACTER.RACE`), 패널2 = 총 공격력/방어력(캐릭터 기본 + 장착 장비 기본 + 강화(`ENHANCE_*_PER_LV` x `STAR_LEVEL`) + 장비 추가 능력치 `ATK`/`DEF`), 패널3 = 장착 장비 10칸(슬롯명, 아이템명, ★성). 아래 두 열과 "1픽" 패널은 아직 임시.
+  - API: `/main/game/selectCharacterList`, `/main/game/selectCharacterDetail`(`{info, equipList}`). userId는 세션 기준이고 남의 캐릭터는 조회되지 않음. 예전 연도/승률 API(`selectGameYearList`, `selectGameUserInfo`)는 삭제함.
+  - `schema.sql` 변경: `TB_RPG_GAME_CHARACTER.RACE` 추가(ALTER 포함), 보유 장비 테이블 이름을 `TB_RPG_GAME_USER_CHARACTER_EQUIPMENT`로 바꾸고 `STAR_LEVEL` 추가(원래 이름이 마스터 테이블과 같아 생성되지 않았음), 장착 슬롯 테이블에 PK(캐릭터+슬롯) 추가.
+  - 데이터가 비어 있으면 화면도 비어 보임(슬롯 마스터 1~10, 캐릭터, 장비를 직접 넣어야 함). 몇 성인지는 `STAR_LEVEL`로 가정한 것.
 - 메뉴: `기본메뉴 > 생활&건강(MAIN-02) > 건강(MAIN-02-01)`, `기본메뉴 > 마이메뉴(MAIN-10) > 개인정보(MAIN-10-01)`.
 - 공통 틀: `page_wrap`(폭은 각 화면 HTML에서 `style="width: 520px;"`로 지정), `page_title`, `page_icon`, `info_card`, `info_row`, `info_label`, `info_value`.
 - 카드를 가로로 나란히 놓을 때: `page_row`로 `page_wrap`들을 감싼다 (카드 사이 간격 20px). 입력칸은 `info_input`(+ 단위는 `info_unit`).

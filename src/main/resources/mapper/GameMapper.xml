@@ -4,42 +4,63 @@
 
     <!--
         결과를 map으로 받으면 컬럼 이름이 자동으로 camelCase 키가 됨 (MyBatisConfig).
-        USER_ID → userId, NICK_NAME → nickName, YEAR_DATE → yearDate
+        PLAYER_CHARACTER_ID → playerCharacterId, CHARACTER_NAME → characterName
     -->
-    <select id="selectGameYearList" parameterType="map" resultType="map">
-        /* GameMapper.selectGameYearList : 게임 연도 목록 조회 (최신순) */
-        SELECT YEAR(REGISTER_DATE) AS YEAR_DATE
-        FROM TB_CARD_GAME_MATCH_HISTORY
+    <select id="selectCharacterList" parameterType="map" resultType="map">
+        /* GameMapper.selectCharacterList : 로그인 유저의 RPG 캐릭터 목록 */
+        SELECT PLAYER_CHARACTER_ID,
+               CHARACTER_NAME,
+               CHARACTER_LEVEL
+        FROM TB_RPG_GAME_USER_CHARACTER
         WHERE USER_ID = #{userId}
-        GROUP BY YEAR(REGISTER_DATE)
-        ORDER BY YEAR(REGISTER_DATE) DESC
+        ORDER BY CHARACTER_LEVEL DESC, PLAYER_CHARACTER_ID
     </select>
 
-    <select id="selectGameUserInfo" parameterType="map" resultType="map">
-        /* GameMapper.selectGameUserInfo : 게임 유저 정보 조회 */
-        SELECT G.USER_ID,
-               U.NICK_NAME,
-               G.USER_SCORE,
-               /* 그 해에 가장 많이 한 종족 (판 수가 같으면 가장 최근에 한 종족) */
-               (SELECT R.USER_RACE
-                  FROM TB_CARD_GAME_MATCH_HISTORY R
-                 WHERE R.USER_ID = G.USER_ID
-                   AND YEAR(R.REGISTER_DATE) = CAST(#{yearDate} AS INT)
-                 GROUP BY R.USER_RACE
-                 ORDER BY COUNT(*) DESC, MAX(R.REGISTER_DATE) DESC
-                 OFFSET 0 ROWS FETCH NEXT 1 ROWS ONLY) AS USER_RACE,
-               COALESCE(H.WIN_CNT, 0)  AS USER_WIN,
-               COALESCE(H.LOSE_CNT, 0) AS USER_LOSER
-        FROM TB_CARD_GAME_USER G
-        LEFT JOIN TB_USER U ON U.USER_ID = G.USER_ID
-        LEFT JOIN (SELECT USER_ID,
-                          SUM(CASE WHEN GAME_RESULT = 'W' THEN 1 ELSE 0 END) AS WIN_CNT,
-                          SUM(CASE WHEN GAME_RESULT = 'L' THEN 1 ELSE 0 END) AS LOSE_CNT
-                     FROM TB_CARD_GAME_MATCH_HISTORY
-                    WHERE USER_ID = #{userId}
-                      AND YEAR(REGISTER_DATE) = CAST(#{yearDate} AS INT)
-                    GROUP BY USER_ID) H ON H.USER_ID = G.USER_ID
-        WHERE G.USER_ID = #{userId}
+    <select id="selectCharacterInfo" parameterType="map" resultType="map">
+        /* GameMapper.selectCharacterInfo : 캐릭터 이름/레벨/종족 + 총 공격력/방어력 (기본 + 장착 장비) */
+        SELECT UC.PLAYER_CHARACTER_ID,
+               UC.CHARACTER_NAME,
+               UC.CHARACTER_LEVEL,
+               C.RACE,
+               CAST(C.BASE_ATK + COALESCE(E.EQUIP_ATK, 0) AS INT) AS TOTAL_ATK,
+               CAST(C.BASE_DEF + COALESCE(E.EQUIP_DEF, 0) AS INT) AS TOTAL_DEF
+        FROM TB_RPG_GAME_USER_CHARACTER UC
+        JOIN TB_RPG_GAME_CHARACTER C ON C.CHARACTER_ID = UC.CHARACTER_ID
+        LEFT JOIN (SELECT S.PLAYER_CHARACTER_ID,
+                          SUM(M.BASE_ATK + M.ENHANCE_ATK_PER_LV * P.STAR_LEVEL + COALESCE(X.ADD_ATK, 0)) AS EQUIP_ATK,
+                          SUM(M.BASE_DEF + M.ENHANCE_DEF_PER_LV * P.STAR_LEVEL + COALESCE(X.ADD_DEF, 0)) AS EQUIP_DEF
+                     FROM TB_RPG_GAME_USER_CHARACTER_EQUIPPED_ITEM_SLOT S
+                     JOIN TB_RPG_GAME_USER_CHARACTER_EQUIPMENT P ON P.PLAYER_EQUIPMENT_ID = S.PLAYER_EQUIPMENT_ID
+                     JOIN TB_RPG_GAME_CHARACTER_EQUIPMENT_ITEM_MASTER M ON M.EQUIPMENT_ITEM_ID = P.EQUIPMENT_ITEM_ID
+                     LEFT JOIN (SELECT PLAYER_EQUIPMENT_ID,
+                                       SUM(CASE WHEN STAT_TYPE = 'ATK' THEN STAT_VALUE ELSE 0 END) AS ADD_ATK,
+                                       SUM(CASE WHEN STAT_TYPE = 'DEF' THEN STAT_VALUE ELSE 0 END) AS ADD_DEF
+                                  FROM TB_RPG_GAME_USER_CHARACTER_EQUIPMENT_STAT
+                                 GROUP BY PLAYER_EQUIPMENT_ID) X ON X.PLAYER_EQUIPMENT_ID = P.PLAYER_EQUIPMENT_ID
+                    WHERE S.PLAYER_CHARACTER_ID = #{playerCharacterId}
+                    GROUP BY S.PLAYER_CHARACTER_ID) E ON E.PLAYER_CHARACTER_ID = UC.PLAYER_CHARACTER_ID
+        WHERE UC.PLAYER_CHARACTER_ID = #{playerCharacterId}
+          AND UC.USER_ID = #{userId}
+    </select>
+
+    <select id="selectCharacterEquipList" parameterType="map" resultType="map">
+        /* GameMapper.selectCharacterEquipList : 슬롯(1~10)별 장착 장비. 비어 있는 슬롯은 ITEM_NAME이 NULL */
+        SELECT SM.EQUI_SLOT_ID AS EQUIP_SLOT_ID,
+               SM.SLOT_NAME,
+               I.ITEM_NAME,
+               I.FIXED_GRADE,
+               P.STAR_LEVEL
+        FROM TB_RPG_GAME_CHARACTER_EQUIP_SLOT_MASTER SM
+        LEFT JOIN TB_RPG_GAME_USER_CHARACTER_EQUIPPED_ITEM_SLOT S
+               ON S.EQUIP_SLOT_ID = SM.EQUI_SLOT_ID
+              AND S.PLAYER_CHARACTER_ID = #{playerCharacterId}
+        LEFT JOIN TB_RPG_GAME_USER_CHARACTER_EQUIPMENT P ON P.PLAYER_EQUIPMENT_ID = S.PLAYER_EQUIPMENT_ID
+        LEFT JOIN TB_RPG_GAME_CHARACTER_EQUIPMENT_ITEM_MASTER I ON I.EQUIPMENT_ITEM_ID = P.EQUIPMENT_ITEM_ID
+        WHERE EXISTS (SELECT 1
+                        FROM TB_RPG_GAME_USER_CHARACTER UC
+                       WHERE UC.PLAYER_CHARACTER_ID = #{playerCharacterId}
+                         AND UC.USER_ID = #{userId})
+        ORDER BY SM.EQUI_SLOT_ID
     </select>
 
 </mapper>

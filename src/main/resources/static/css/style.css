@@ -500,6 +500,7 @@ select.info_input option {
 /* ③ 요약 패널 */
 .game_panels {
     display: flex;
+    flex-wrap: wrap;                   /* 자리가 모자라면 다음 줄로 (1픽 패널이 다음 줄에 옴) */
     gap: 12px;
     align-items: stretch;
 }
@@ -554,6 +555,56 @@ select.info_input option {
     margin-left: 2px;
     font-size: 11px;
     color: #8a8a9c;
+}
+
+/* RPG 요약 패널: 종족, 공격력/방어력, 장착 장비 */
+.game_slot_text {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: bold;
+    color: #e6e6ee;
+}
+.game_race {
+    align-self: center;
+    font-size: 16px;
+    font-weight: bold;
+    color: #f2f2f7;
+}
+.game_equip_grid {
+    display: grid;
+    grid-template-columns: repeat(10, 64px);   /* 슬롯 10개를 한 줄로, 칸 폭 64px 고정 */
+    gap: 6px;
+}
+.game_equip {
+    box-sizing: border-box;
+    min-width: 0;
+    aspect-ratio: 1 / 1;               /* 정사각형: 폭과 높이를 같게 */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;    /* 슬롯 이름은 위, 성 수는 아래 */
+    padding: 6px 8px;
+    border-radius: 8px;
+    background: #2d2d3a;
+}
+.game_equip_slot {
+    font-size: 9px;
+    color: #8a8a9c;
+}
+.game_equip_name {
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+    font-size: 11px;
+    color: #f2f2f7;
+}
+.game_equip_star {
+    font-size: 10px;
+    color: #f5b83d;                    /* 성(별) 등급은 노란색 */
+}
+.game_equip.empty .game_equip_name {
+    color: #5a5a6e;
 }
 
 /* ④ 본문 두 열 */

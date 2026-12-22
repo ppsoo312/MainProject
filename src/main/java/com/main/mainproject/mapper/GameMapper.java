@@ -8,9 +8,12 @@ import org.apache.ibatis.annotations.Mapper;
 @Mapper
 public interface GameMapper {
 
-    /** 게임 연도 목록 조회 (map의 "userId"). 최신 연도가 먼저 */
-    List<Map<String, Object>> selectGameYearList(Map<String, Object> map);
+    /** 로그인 유저의 RPG 캐릭터 목록 (map의 "userId") */
+    List<Map<String, Object>> selectCharacterList(Map<String, Object> map);
 
-    /** 게임 유저 정보 조회 (map의 "userId", "yearDate"). 없으면 null */
-    Map<String, Object> selectGameUserInfo(Map<String, Object> map);
+    /** 캐릭터 정보: 이름, 레벨, 종족, 총 공격력/방어력 (map의 "userId", "playerCharacterId"). 없으면 null */
+    Map<String, Object> selectCharacterInfo(Map<String, Object> map);
+
+    /** 슬롯별 장착 장비 (map의 "userId", "playerCharacterId"). 비어 있는 슬롯은 itemName이 null */
+    List<Map<String, Object>> selectCharacterEquipList(Map<String, Object> map);
 }

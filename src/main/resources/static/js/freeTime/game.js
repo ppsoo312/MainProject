@@ -1,82 +1,86 @@
 /**************** PAGE 로드시 값 세팅 *****************/
-selectYearList();
+var EQUIP_SLOT_COUNT = 10;   // 장착 슬롯 수
 
-// 연도를 바꾸면 그 연도 정보를 서버에서 다시 조회
-$("#yearDate").on("change", function () {
-    selectUserInfo();
+selectCharacterList();
+
+// 캐릭터를 바꾸면 그 캐릭터 정보를 서버에서 다시 조회
+$("#playerCharacterId").on("change", function () {
+    selectCharacterDetail();
 });
 
-/** 연도 목록 조회 → 드롭다운 채우기 → 첫 번째(최신) 연도로 정보 조회 */
-function selectYearList() {
-    var params = {};
-    params["userId"] = userId;
-
-    ajaxRequest("/main/game/selectGameYearList", params, function (res) {
+/** 내 캐릭터 목록 조회 → 드롭다운 채우기 → 첫 번째 캐릭터 정보 조회 */
+function selectCharacterList() {
+    ajaxRequest("/main/game/selectCharacterList", {}, function (res) {
         var list = res.data || [];
-        var $select = $("#yearDate").empty();
+        var $select = $("#playerCharacterId").empty();
 
         list.forEach(function (row) {
-            $("<option>").val(row.yearDate).text(row.yearDate).appendTo($select);
+            $("<option>").val(row.playerCharacterId).text(row.characterName).appendTo($select);
         });
 
-        // 아직 게임 기록이 없으면 올해를 넣어 둠 (기본 정보는 TB_CARD_GAME_USER에서 보여 줌, 승/패는 0)
         if (list.length === 0) {
-            var thisYear = String(new Date().getFullYear());
-            $("<option>").val(thisYear).text(thisYear).appendTo($select);
+            $("<option>").val("").text("캐릭터 없음").appendTo($select);
         }
-        selectUserInfo();      // 목록을 받은 뒤에 조회해야 선택된 연도가 있음
+        selectCharacterDetail();      // 목록을 받은 뒤에 조회해야 선택된 캐릭터가 있음
     });
 }
 
-/** 드롭다운에서 고른 연도의 게임 유저 정보 조회 */
-function selectUserInfo() {
+/** 드롭다운에서 고른 캐릭터의 정보 + 장착 장비 조회 */
+function selectCharacterDetail() {
     var params = {};
-    params["userId"] = userId;
-    params["yearDate"] = $("#yearDate").val();
+    params["playerCharacterId"] = $("#playerCharacterId").val();
 
-    ajaxRequest("/main/game/selectGameUserInfo", params, function (res) {
+    ajaxRequest("/main/game/selectCharacterDetail", params, function (res) {
         var data = res.data;
         if (!data) {
-            clearUserInfo();
+            clearCharacterInfo();
             return;
         }
-        
-        setFormData(data);   // name이 같은 곳(닉네임, 승, 패 등)에 한 번에 채움
-        $("#tear").text(getTear(data.userScore || 0));   // 티어는 서버 값이 아니라 점수로 계산하는 값
-        $("#winRate").text(getWinRate(data.userWin, data.userLoser));   // 승률도 승/패로 계산하는 값
+        var info = data.info;
+        $("#characterName").text(info.characterName);
+        $("#characterLevel").text("Lv." + info.characterLevel);
+        $("#characterRace").text(info.race || "-");
+        $("#totalAtk").text(info.totalAtk);
+        $("#totalDef").text(info.totalDef);
+        renderEquipList(data.equipList || []);
     });
+}
+
+/** 장착 장비 10칸 그리기. 슬롯 번호(1~10)대로 놓고, 비어 있는 슬롯은 "-" */
+function renderEquipList(list) {
+    var bySlot = {};
+    list.forEach(function (row) {
+        bySlot[row.equipSlotId] = row;
+    });
+
+    var $grid = $("#equipGrid").empty();
+    for (var slot = 1; slot <= EQUIP_SLOT_COUNT; slot++) {
+        var row = bySlot[slot];
+        var hasItem = row && row.itemName;
+        var $cell = $("<div>").addClass("game_equip").toggleClass("empty", !hasItem);
+
+        $("<div>").addClass("game_equip_slot").text(row && row.slotName ? row.slotName : "슬롯 " + slot).appendTo($cell);
+        $("<div>").addClass("game_equip_name").text(hasItem ? row.itemName : "-").attr("title", hasItem ? row.itemName : "").appendTo($cell);
+        $("<div>").addClass("game_equip_star").text(hasItem ? getStarText(row.starLevel) : "").appendTo($cell);
+        $cell.appendTo($grid);
+    }
+}
+
+/** 성 수 → "★3" 형태 (0성이면 "0성") */
+function getStarText(star) {
+    var s = Number(star) || 0;
+    return s > 0 ? "★" + s : "0성";
 }
 
 /** 정보가 없을 때 화면 비우기 */
-function clearUserInfo() {
-    $("#nickName").text("");
-    $("#tear").text("");
-    $("#userWin").text("");
-    $("#userLoser").text("");
-    $("#winRate").text("");
+function clearCharacterInfo() {
+    $("#characterName").text("");
+    $("#characterLevel").text("");
+    $("#characterRace").text("");
+    $("#totalAtk").text("");
+    $("#totalDef").text("");
+    renderEquipList([]);
 }
-
-/** 승률(%) = 승 ÷ (승 + 패) × 100. 경기가 없으면 "-" */
-function getWinRate(win, lose) {
-    var w = Number(win) || 0;
-    var l = Number(lose) || 0;
-    if (w + l === 0) {
-        return "0%";
-    }
-    return Math.round(w / (w + l) * 100) + "%";
-}
-
-/** 점수로 등급(tear) 문자 구하기 */
-function getTear(score) {
-    if (score < 20) return "Bronze";
-    if (score < 40) return "Sliver";
-    if (score < 60) return "Platinum";
-    if (score < 80) return "Gold";
-    if (score < 90) return "Diamond";
-    if (score < 100) return "Master";
-    return "Challenger";
-}
-// 브론즈, 실버, 골드, 플레티넘, 마스터, 첼린저
 
 // 맨 위 탭(탭1~탭5): 누른 탭을 선택 표시하고, 그 탭의 아래 공간(pane)만 보이게 함
 // 각 탭은 data-pane 속성에 자기 아래 공간의 id를 가지고 있음

@@ -11,7 +11,7 @@
         <!-- 맨 위 줄: 왼쪽 탭 묶음 + 오른쪽 선택 상자 3개 (모든 탭이 같이 씀) -->
         <div class="game_toolbar">
             <div class="game_tabs">
-                <button type="button" class="game_tab on" data-pane="gamePane1">전투장</button>
+                <button type="button" class="game_tab on" data-pane="gamePane1">RPG</button>
                 <button type="button" class="game_tab" data-pane="gamePane2">탭2</button>
                 <button type="button" class="game_tab" data-pane="gamePane3">탭3</button>
                 <button type="button" class="game_tab" data-pane="gamePane4">탭4</button>
@@ -31,28 +31,30 @@
             <div class="game_header">
                 <div class="game_portrait" style="width: 96px; height: 96px;"></div>
                 <div>
-                    <h2 class="game_name"><span id="nickName" name="nickName"></span> <span class="game_sub" id="tear"></span></h2>
-                    <select class="game_select" style="width: 120px; margin-top: 8px;" id="yearDate" name="yearDate"></select>
+                    <h2 class="game_name"><span id="characterName"></span> <span class="game_sub" id="characterLevel"></span></h2>
+                    <select class="game_select" style="width: 160px; margin-top: 8px;" id="playerCharacterId" name="playerCharacterId"></select>
                 </div>
             </div>
 
-            <!-- 요약 패널 줄: 작은 패널 3개 + 넓은 패널 1개 -->
+            <!-- 요약 패널 줄: 종족 / 공격력·방어력 / 장착 장비 / 넓은 패널 1개 -->
             <div class="game_panels">
+                <div class="game_panel" style="width: 160px;">
+                    <h3 class="game_panel_title">종족</h3>
+                    <div class="game_slots"><span class="game_race" id="characterRace"></span></div>
+                </div>
                 <div class="game_panel" style="width: 220px;">
-                    <h3 class="game_panel_title">승률</h3>
-                    <div class="game_slots" style="gap: 6px;"><span class="game_slot game_slot_win">승</span><span class="game_slot_value" id="userWin" name="userWin" style="margin-left: 10px;"></span><span class="game_slot game_slot_lose" style="margin-left: 10px;">패</span>
-                        <span class="game_slot_value" id="userLoser" name="userLoser" style="margin-left: 10px;"></span><span class="game_slot_value game_slot_rate" id="winRate" style="margin-left: 10px;"></span></div>
-                    
+                    <h3 class="game_panel_title">총 공격력 / 방어력</h3>
+                    <div class="game_slots" style="gap: 6px;">
+                        <span class="game_slot game_slot_text">공격</span><span class="game_slot_value" id="totalAtk" style="margin-left: 4px;"></span>
+                        <span class="game_slot game_slot_text" style="margin-left: 10px;">방어</span><span class="game_slot_value" id="totalDef" style="margin-left: 4px;"></span>
+                    </div>
                 </div>
-                <div class="game_panel" style="width: 190px;">
-                    <h3 class="game_panel_title">패널 2</h3>
-                    <div class="game_slots"><span class="game_slot"></span><span class="game_slot"></span><span class="game_slot"></span></div>
+                <div class="game_panel" style="flex: 1; min-width: 0;">
+                    <h3 class="game_panel_title">장착 장비 (최대 10개)</h3>
+                    <div class="game_equip_grid" id="equipGrid"></div>
                 </div>
-                <div class="game_panel" style="width: 190px;">
-                    <h3 class="game_panel_title">패널 3</h3>
-                    <div class="game_slots"><span class="game_slot"></span><span class="game_slot"></span><span class="game_slot"></span></div>
-                </div>
-                <div class="game_panel" style="flex: 1;">
+                <!-- 1픽 패널: 한 줄에 자리가 모자라서 다음 줄로 내리고 숨김 (보이게 하려면 display:none 삭제) -->
+                <div class="game_panel" style="flex: 1 1 100%; display: none;">
                     <h3 class="game_panel_title">1픽</h3>
                     <div class="game_slots">
                         <span class="game_slot"></span><span class="game_slot"></span><span class="game_slot"></span>
